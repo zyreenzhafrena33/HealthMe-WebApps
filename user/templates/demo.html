@@ -1,0 +1,22 @@
+<h1>Encryption Demo (User ID 1)</h1>
+
+<h2>Original Data</h2>
+<ul>
+    {% for key, value in original.items %}
+    <li><strong>{{ key }}:</strong> {{ value }}</li>
+    {% endfor %}
+</ul>
+
+<h2>Encrypted Data (Bytes)</h2>
+<ul>
+    {% for key, value in encrypted.items %}
+    <li><strong>{{ key }}:</strong> {{ value }}</li>
+    {% endfor %}
+</ul>
+
+<h2>Decrypted Data</h2>
+<ul>
+    {% for key, value in decrypted.items %}
+    <li><strong>{{ key }}:</strong> {{ value }}</li>
+    {% endfor %}
+</ul>

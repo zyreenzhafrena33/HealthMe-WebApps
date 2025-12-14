@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+
+  <h2>All Appointments</h2>
+
+  <!-- Search Bar -->
+ <form method="GET" action="{% url 'view_appointments' %}" class="mb-3">
+
+    <div class="input-group">
+      <input type="text" name="search" class="form-control" placeholder="Search anything..." value="{{ request.GET.search }}">
+      <button class="btn btn-primary" type="submit">Search</button>
+    </div>
+  </form>
+
+  <table class="table table-bordered">
+    <tr>
+      <th>Patient</th>
+      <th>Doctor</th>
+      <th>Date</th>
+      <th>Time</th>
+      <th>Reason</th>
+      <th>Status</th> 
+     
+    </tr>
+
+    {% for a in appointments %}
+    <tr>
+      <td>{{ a.patient.username }}</td>
+      <td>{{ a.doctor.name }}</td>
+      <td>{{ a.date }}</td>
+      <td>{{ a.time }}</td>
+      <td>{{ a.reason }}</td>
+
+      <!-- STATUS BADGE -->
+      <td>
+    {% if a.status == "pending" %}
+        <a href="{% url 'approve_appointment' a.id %}" class="btn btn-sm btn-success">Approve</a>
+        <a href="{% url 'reject_appointment' a.id %}" class="btn btn-sm btn-danger">Reject</a>
+    {% else %}
+        <span class="badge bg-secondary">{{ a.status|capfirst }}</span>
+    {% endif %}
+    <a href="{% url 'edit_appointment' a.id %}" class="btn btn-sm btn-warning">Edit</a>
+    <a href="{% url 'delete_appointment' a.id %}" class="btn btn-sm btn-danger">Delete</a>
+</td>
+
+
+    
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}
+

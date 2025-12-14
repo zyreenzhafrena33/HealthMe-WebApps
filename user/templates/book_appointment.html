@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+
+  <h2>
+    {% if reschedule %}Reschedule Your Appointment{% else %}Book an Appointment{% endif %}
+  </h2>
+
+  <!-- Display error messages -->
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-danger">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+
+  <form method="POST">
+    {% csrf_token %}
+    
+    <div class="mb-3">
+      <label>Select Doctor:</label>
+      <select name="doctor" class="form-control" required>
+        {% for doctor in doctors %}
+          <option value="{{ doctor.id }}" 
+            {% if appointment and appointment.doctor.id == doctor.id %}selected{% endif %}>
+            {{ doctor.name }} ({{ doctor.specialty }})
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label>Date:</label>
+      <input type="date" name="date" class="form-control" 
+             value="{% if appointment %}{{ appointment.date }}{% endif %}" required />
+    </div>
+
+    <div class="mb-3">
+      <label>Time:</label>
+      <select name="time" class="form-control" required>
+        {% for slot in slots %}
+          <option value="{{ slot }}"
+            {% if appointment and appointment.time|stringformat:"H:i" == slot %}selected{% endif %}>
+            {{ slot }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label>Reason for Visit:</label>
+      <textarea name="reason" class="form-control" required>{% if appointment %}{{ appointment.reason }}{% endif %}</textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+      {% if reschedule %}Reschedule Appointment{% else %}Submit Appointment{% endif %}
+    </button>
+  </form>
+</div>
+{% endblock %}

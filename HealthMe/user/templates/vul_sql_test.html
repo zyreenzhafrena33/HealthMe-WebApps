@@ -1,0 +1,18 @@
+<h1>SQL Injection Test Page (Intentionally Vulnerable)</h1>
+
+<p><strong>⚠️ Warning:</strong> This page is purposely insecure for demonstration.</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <label>Enter Name:</label>
+    <input type="text" name="name" placeholder="Enter name or payload...">
+    <button type="submit">Run Query</button>
+</form>
+
+<hr>
+
+<h3>Executed SQL Query:</h3>
+<pre>{{ query }}</pre>
+
+<h3>Result:</h3>
+<pre>{{ result }}</pre>
